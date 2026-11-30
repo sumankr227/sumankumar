@@ -1,26 +1,321 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design tokens — Task 03 design system
+   ========================================================================== */
+
+@theme {
+  /* Breakpoints: mobile <640 · tablet 640–1023 · desktop ≥1024 · large ≥1440 */
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+
+  /* Colour (semantic) */
+  --color-paper: #f3f1ec;
+  --color-raised: #ebe8e1;
+  --color-ink: #151515;
+  --color-graphite: #5f5c57;
+  --color-hairline: #d8d4cb;
+  --color-accent: #2337c6;
+  --color-accent-hover: #1a2a9e;
+
+  /* Families */
+  --font-serif: var(--font-newsreader), "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Grid */
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 20px;
+  --content-max: 1440px;
+
+  /* Section rhythm */
+  --section-gap: 96px;
+
+  /* Header */
+  --header-h: 56px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@media (max-width: 360px) {
+  :root { --margin: 16px; }
+}
+@media (min-width: 40rem) {
+  :root { --cols: 8; --gutter: 20px; --margin: 40px; --section-gap: 128px; --header-h: 72px; }
+}
+@media (min-width: 64rem) {
+  :root { --cols: 12; --gutter: 24px; --margin: clamp(48px, 4.4vw, 64px); --section-gap: 160px; }
+}
+@media (min-width: 90rem) {
+  :root { --margin: 80px; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 40rem) {
+  body { font-size: 17px; }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   Layout utilities
+   ========================================================================== */
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@utility section-gap {
+  padding-block-start: var(--section-gap);
+}
+
+/* ==========================================================================
+   Type scale — mobile / tablet (≥640) / desktop (≥1024)
+   ========================================================================== */
+
+@utility text-display-xl {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
+  @media (min-width: 40rem) { font-size: 80px; line-height: 0.95; }
+  /* Sized so "A thoughtful approach" (measured 8.72em) holds on one line within cols 1–8. */
+  @media (min-width: 64rem) { font-size: clamp(64px, 6.6vw, 104px); }
+}
+
+@utility text-display-l {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  @media (min-width: 40rem) { font-size: 56px; line-height: 1.02; }
+  @media (min-width: 64rem) { font-size: 72px; }
+}
+
+@utility text-h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  @media (min-width: 40rem) { font-size: 44px; }
+  @media (min-width: 64rem) { font-size: 56px; }
+}
+
+@utility text-h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  @media (min-width: 40rem) { font-size: 34px; line-height: 1.1; }
+  @media (min-width: 64rem) { font-size: 40px; }
+}
+
+@utility text-statement {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  @media (min-width: 40rem) { font-size: 34px; line-height: 1.2; }
+  @media (min-width: 64rem) { font-size: 40px; }
+}
+
+@utility text-question {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  @media (min-width: 40rem) { font-size: 28px; line-height: 1.18; }
+  @media (min-width: 64rem) { font-size: 32px; }
+}
+
+@utility text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  @media (min-width: 40rem) { font-size: 22px; }
+  @media (min-width: 64rem) { font-size: 24px; }
+}
+
+@utility text-h4 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  @media (min-width: 40rem) { font-size: 18px; }
+}
+
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  @media (min-width: 40rem) { font-size: 19px; }
+  @media (min-width: 64rem) { font-size: 21px; }
+}
+
+@utility text-body {
+  font-size: 16px;
+  line-height: 1.6;
+  @media (min-width: 40rem) { font-size: 17px; }
+}
+
+@utility text-body-s {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@utility text-caption {
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+
+@utility text-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  @media (min-width: 40rem) { font-size: 12px; }
+}
+
+@utility text-micro {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* Underlined text link */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 150ms var(--ease-standard), text-decoration-thickness 150ms var(--ease-standard);
+  &:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Visible marker for content awaiting Suman's confirmation. Remove once approved. */
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border: 1px dashed var(--color-graphite);
+  color: var(--color-graphite);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Project index — hover/focus states (desktop pointer devices only) */
+.index-row .index-number,
+.index-row .index-question {
+  transition:
+    color 150ms var(--ease-standard),
+    transform 240ms var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .index-row[data-active="true"] .index-number {
+    color: var(--color-accent);
+  }
+  .index-row[data-active="true"] .index-question {
+    transform: translateX(8px);
+  }
+}
+
+.index-row:focus-visible .index-number { color: var(--color-accent); }
+
+@media (hover: none) {
+  .tap-feedback:active { opacity: 0.7; transition: opacity 80ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .index-row[data-active="true"] .index-question { transform: none; }
 }
