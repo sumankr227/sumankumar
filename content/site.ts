@@ -1,103 +1,49 @@
 /**
  * Site-wide personal content.
- *
- * Anything not yet confirmed by Suman is `null` or flagged `draft: true`.
- * The UI renders null values as a visible "Pending" marker so nothing is
- * silently invented. Contact details are deliberately absent until approved.
+ * Contact links are the verified ones published on Suman's previous portfolio (sumandesigns.online).
+ * The phone number is intentionally NOT published.
  */
-
 export const site = {
   name: "Suman Kumar",
   wordmark: "Suman",
   descriptor: "The Curious Designer",
   positioning: "A curious mind. A thoughtful approach to design.",
   supporting: "I turn curiosity into meaningful digital experiences.",
-  centralIdea: "Every project starts with a question.",
   location: "Mumbai, India",
   copyrightYear: "2026",
 
-  /** Pending: e.g. "Product Designer & UX Researcher". */
-  titleLine: null as string | null,
-  /** Pending: Experience Design vs Fashion & Lifestyle Accessory Design. */
-  degreeName: null as string | null,
-  institution: "NIFT Mumbai",
-  semester: "Semester 7",
-  /** Pending: availability wording. */
-  availability: null as string | null,
-
-  attributes: ["Curious", "Experimental", "Multidimensional", "Thoughtful", "Structured"],
-
-  intro: {
-    draft: true,
-    text: "I'm a multidisciplinary designer working across digital products, UX research, systems thinking, interaction design and physical–digital experiences.",
-  },
-
-  /** Draft principles — each grounded in documented project work. */
-  principles: {
-    draft: true,
-    items: [
-      {
-        title: "Start with a question",
-        body: "Every project opens with the question that made it worth doing.",
-      },
-      {
-        title: "Go to the field",
-        body: "Fieldwork across a mining ecosystem, user interviews for a grooming product, research into how people travel.",
-      },
-      {
-        title: "Structure the system",
-        body: "Mapping stakeholders, behaviours and information before designing screens.",
-      },
-      {
-        title: "Make it tangible",
-        body: "Sketches, physical mock-ups and prototypes that let an idea be tested.",
-      },
+  hero: {
+    greeting: "Hi, I'm Suman Kumar —",
+    lines: [
+      "Design student at NIFT Mumbai, working across digital products, UX research, interaction design and systems thinking.",
+      "Previously a Product Design Intern at Aditya Birla Capital Digital.",
     ],
   },
 
-  experience: [
-    {
-      role: "Product Design Intern",
-      organisation: "Aditya Birla Capital",
-      dates: "06/2026 – 07/2026",
-      location: "Mumbai",
-      confirmed: true,
-    },
-    {
-      role: "Interface Designer",
-      organisation: "IZART Studio",
-      dates: "09/2025 – 11/2025",
-      location: "Remote",
-      confirmed: false, // awaiting approval to include
-    },
-    {
-      role: "B.Des", // degree major pending
-      organisation: "NIFT Mumbai",
-      dates: "2023 – 2027",
-      location: "Mumbai",
-      confirmed: true,
-    },
-    {
-      role: "Assisting — International Conference",
-      organisation: "NIFT Mumbai",
-      dates: "22 – 23 Jan 2026",
-      location: "Mumbai",
-      confirmed: false, // awaiting approval to include
-    },
-  ],
+  about: {
+    statement:
+      "Every project starts with a question. I like to stay with it long enough to understand the people, systems and constraints behind it — then design something useful.",
+    paragraphs: [
+      "My work moves between research and making: field conversations in a mining belt, interviews about everyday grooming, surveys about how people plan trips. I map what I learn into systems, then test ideas through sketches, prototypes and physical mock-ups.",
+      "I'm drawn to problems where design can bring structure and clarity — whether that's a manual supply chain, a financial journey or a luxury car's screens.",
+    ],
+    attributes: ["Curious", "Experimental", "Multidimensional", "Thoughtful", "Structured"],
+    focus: ["Digital product design", "UX research", "Interaction design", "Systems thinking"],
+  },
 
   contact: {
-    draftLine: "Have a question worth exploring?",
-    /** Channels stay empty until Suman approves which to publish. */
-    channels: [] as { label: string; href: string }[],
-    resumeHref: null as string | null,
+    email: "sumankumarbns@gmail.com",
+    linkedin: "https://www.linkedin.com/in/suman-kumar-545454243",
+    behance: "https://www.behance.net/sumankumar217",
   },
+
+  /** Résumé as published on Suman's previous portfolio (Google Drive). Opens in a new tab. */
+  resumeUrl: "https://drive.google.com/file/d/1XPTwmvmYuOpjq-p7riU52jer58DOEFTz/view?usp=sharing",
 
   portrait: {
     src: "/images/portrait/suman-portrait-boat.png",
     width: 720,
     height: 1280,
     alt: "Suman Kumar sitting in a boat on a lake, looking out across the water",
-    figmaNode: "5:74",
   },
 } as const;

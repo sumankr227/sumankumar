@@ -1,26 +1,36 @@
-import Link from "next/link";
 import { site } from "@/content/site";
+
+const links = [
+  { label: "LinkedIn", href: site.contact.linkedin },
+  { label: "Behance", href: site.contact.behance },
+  { label: "Email", href: `mailto:${site.contact.email}` },
+  { label: "Résumé", href: site.resumeUrl },
+];
 
 export function Footer() {
   return (
     <footer className="container-site">
-      <div className="grid-site gap-y-10 border-t border-ink pt-10 pb-8">
-        <div className="col-span-full lg:col-span-4">
-          <p className="font-sans text-[15px] font-semibold uppercase tracking-[0.08em]">{site.wordmark}</p>
-          <p className="text-body-s mt-3 text-graphite">{site.centralIdea}</p>
-        </div>
-        <nav aria-label="Footer" className="col-span-2 sm:col-span-3 lg:col-span-3 lg:col-start-7">
-          <ul className="text-body-s space-y-2">
-            <li><Link className="link-underline decoration-transparent hover:decoration-current" href="/#work">Work</Link></li>
-            <li><Link className="link-underline decoration-transparent hover:decoration-current" href="/#about">About</Link></li>
-            <li><Link className="link-underline decoration-transparent hover:decoration-current" href="/#contact">Contact</Link></li>
-          </ul>
-        </nav>
-        <div className="text-meta col-span-full flex flex-wrap items-center justify-between gap-4 pt-6 text-graphite lg:pt-12">
-          <span>© {site.copyrightYear} {site.name}</span>
-          <span>{site.location}</span>
-          <a href="#main" className="tap-feedback hover:text-ink">Back to top ↑</a>
-        </div>
+      <div className="flex flex-col gap-6 border-t border-hairline py-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-meta text-graphite">
+          © {site.copyrightYear} {site.name} · {site.location}
+        </p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body-s">
+          {links.map((l) => {
+            const external = l.href.startsWith("http");
+            return (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  className="link-underline decoration-transparent hover:decoration-current"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {l.label}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </footer>
   );

@@ -1,52 +1,51 @@
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
-import { SectionLabel } from "@/components/ui/section-label";
-import { QuestionText } from "@/components/ui/question-text";
 import { Reveal } from "@/components/motion/reveal";
-import { Pending } from "@/components/ui/pending";
 
-/** (05) Contact — one question, then the approved channels only. */
+const channels = [
+  { label: "LinkedIn", href: site.contact.linkedin },
+  { label: "Behance", href: site.contact.behance },
+];
+
+/** Contact invitation — used on the homepage and at the end of every case study. */
 export function Contact() {
-  const { channels, resumeHref, draftLine } = site.contact;
   return (
-    <section id="contact" aria-labelledby="contact-label" className="container-site section-gap pb-(--section-gap)">
-      <div className="grid-site gap-y-8">
-        <div className="col-span-full lg:col-span-3">
-          <SectionLabel id="contact-label" index="05" label="Contact" />
-        </div>
-        <div className="col-span-full lg:col-span-9 lg:col-start-4">
-          <Reveal as="p" className="text-display-l max-w-[16ch] italic">
-            <QuestionText text={draftLine} />
-          </Reveal>
-          <Pending label="Draft copy" className="mt-4" />
+    <section id="contact" aria-labelledby="contact-title" className="container-site section-gap pb-24 sm:pb-32">
+      <div className="rounded-(--radius-panel) bg-surface px-6 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
+        <p className="text-micro text-graphite">Contact</p>
+        <Reveal as="h2" className="text-display-l mt-5 max-w-[14ch]">
+          <span id="contact-title">
+            Have a question worth <em className="italic">exploring</em>
+            <span className="text-accent">?</span>
+          </span>
+        </Reveal>
+        <p className="text-lead mt-6 max-w-[36rem] text-graphite">
+          I&rsquo;m always happy to talk about design, research or a problem you&rsquo;re curious about.
+        </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            {channels.length > 0 ? (
-              channels.map((c) => (
+        <div className="mt-10 flex flex-col gap-6 sm:mt-12 lg:flex-row lg:items-end lg:justify-between">
+          <a
+            href={`mailto:${site.contact.email}`}
+            className="tap-feedback text-h2 link-underline w-fit break-all decoration-1"
+          >
+            {site.contact.email}
+          </a>
+          <ul className="flex flex-wrap gap-3">
+            {channels.map((c) => (
+              <li key={c.label}>
                 <a
-                  key={c.href}
                   href={c.href}
-                  className="tap-feedback inline-flex min-h-12 items-center justify-between gap-6 border border-ink px-5 transition-colors duration-150 hover:bg-ink hover:text-paper"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap-feedback inline-flex min-h-12 items-center gap-3 rounded-full border border-ink/80 px-5 text-[15px] font-medium transition-colors duration-150 hover:bg-ink hover:text-paper"
                 >
                   {c.label}
-                  <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                  <ArrowUpRight aria-hidden="true" strokeWidth={1.6} className="size-4" />
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
-              ))
-            ) : (
-              <Pending label="Contact channels — awaiting approval" />
-            )}
-            {resumeHref ? (
-              <a
-                href={resumeHref}
-                className="tap-feedback inline-flex min-h-12 items-center justify-between gap-6 border border-ink px-5 transition-colors duration-150 hover:bg-ink hover:text-paper"
-              >
-                Résumé
-                <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
-              </a>
-            ) : (
-              <Pending label="Résumé PDF" />
-            )}
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
