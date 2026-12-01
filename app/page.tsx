@@ -1,9 +1,8 @@
 import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/home/hero";
 import { SelectedWork } from "@/components/home/selected-work";
 import { About } from "@/components/home/about";
-import { Contact } from "@/components/home/contact";
+import { SayHi } from "@/components/home/say-hi";
 
 export default function HomePage() {
   return (
@@ -13,9 +12,8 @@ export default function HomePage() {
         <Hero />
         <SelectedWork />
         <About />
-        <Contact />
       </main>
-      <Footer />
+      <SayHi />
     </>
   );
 }

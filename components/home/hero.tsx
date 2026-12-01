@@ -7,8 +7,9 @@ import { site } from "@/content/site";
 const ease = [0.2, 0, 0, 1] as const;
 
 /**
- * Portrait-led introduction. Desktop: statement left, portrait right, bottom-aligned so the
- * portrait sits on the edge of the first case study. Mobile: statement first, portrait below.
+ * Sam Mei–inspired introduction: a short headline with one coloured word and three light
+ * lines of facts on the left; the portrait on the right sits directly on top of the first
+ * project panel. Mobile centres everything, with the portrait just above the first project.
  */
 export function Hero() {
   const reduce = useReducedMotion();
@@ -16,23 +17,20 @@ export function Hero() {
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 14 },
+          initial: { opacity: 0, y: 12 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.64, ease, delay: 0.1 + i * 0.07 },
+          transition: { duration: 0.6, ease, delay: 0.1 + i * 0.07 },
         };
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="container-site pt-[calc(var(--header-h)+40px)] sm:pt-[calc(var(--header-h)+64px)] lg:pt-[calc(var(--header-h)+40px)]"
-    >
+    <section aria-labelledby="hero-title" className="container-site pt-[calc(var(--header-h)+40px)] lg:pt-[calc(var(--header-h)+32px)]">
       <div className="grid-site items-end gap-y-12">
-        <div className="col-span-full lg:col-span-6 lg:pb-24 xl:pb-28">
-          <motion.p className="text-lead text-graphite" {...rise(0)}>
+        <div className="col-span-full text-center lg:col-span-6 lg:self-center lg:pb-10 lg:text-left xl:col-span-5 xl:col-start-2">
+          <motion.p className="text-body text-graphite" {...rise(0)}>
             {site.hero.greeting} <span className="text-ink">{site.descriptor}.</span>
           </motion.p>
 
-          <h1 id="hero-title" className="text-display-xl mt-5 max-w-[12ch] sm:mt-6">
+          <h1 id="hero-title" className="text-hero mx-auto mt-4 max-w-[13ch] lg:mx-0">
             <motion.span className="block" {...rise(1)}>
               A <em className="text-accent italic">curious</em> mind.
             </motion.span>
@@ -41,51 +39,41 @@ export function Hero() {
             </motion.span>
           </h1>
 
-          <motion.div className="mt-8 max-w-[34rem] space-y-3 sm:mt-10" {...rise(4)}>
-            <p className="text-lead">{site.supporting}</p>
-            {site.hero.lines.map((line) => (
-              <p key={line} className="text-body text-graphite">
-                {line}
-              </p>
-            ))}
-          </motion.div>
-
-          <motion.ul className="mt-8 flex flex-wrap gap-2" aria-label="Design focus" {...rise(5)}>
-            {site.about.focus.map((f) => (
-              <li key={f} className="pill">
-                {f}
-              </li>
-            ))}
+          <motion.ul className="text-body mx-auto mt-8 max-w-[30rem] space-y-2.5 text-graphite lg:mx-0" {...rise(4)}>
+            <li className="text-ink">{site.supporting}</li>
+            <li>
+              Design student at <span className="font-medium text-ink">NIFT Mumbai</span>.
+            </li>
+            <li>
+              Previously Product Design Intern at <span className="font-medium text-ink">Aditya Birla Capital Digital</span>.
+            </li>
           </motion.ul>
         </div>
 
         <motion.figure
-          className="col-span-full sm:col-span-6 sm:col-start-2 lg:col-span-5 lg:col-start-8"
+          className="col-span-full mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:col-span-5 lg:col-start-8 lg:max-w-none"
           {...(reduce
             ? {}
             : {
-                initial: { opacity: 0, scale: 1.02 },
-                animate: { opacity: 1, scale: 1 },
-                transition: { duration: 0.8, ease, delay: 0.25 },
+                initial: { opacity: 0, y: 24 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.8, ease, delay: 0.2 },
               })}
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-panel) bg-surface">
+          {/* Rounded only at the top so the photo sits on the edge of the first project panel. */}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[34px] bg-surface">
             <Image
               src={site.portrait.src}
               alt={site.portrait.alt}
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1440px) 520px, (min-width: 1024px) 38vw, (min-width: 640px) 70vw, 92vw"
+              sizes="(min-width: 1440px) 500px, (min-width: 1024px) 38vw, 26rem"
               quality={85}
               className="object-cover"
-              style={{ objectPosition: "50% 58%" }}
+              style={{ objectPosition: "50% 55%" }}
             />
           </div>
-          <figcaption className="text-micro mt-3 flex justify-between text-graphite">
-            <span>{site.name}</span>
-            <span>{site.location}</span>
-          </figcaption>
         </motion.figure>
       </div>
     </section>
