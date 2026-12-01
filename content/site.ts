@@ -28,7 +28,7 @@ export const site = {
   /** Résumé as published on Suman's previous portfolio (Google Drive). Opens in a new tab. */
   resumeUrl: "https://drive.google.com/file/d/1XPTwmvmYuOpjq-p7riU52jer58DOEFTz/view?usp=sharing",
 
-  /** Hero image supplied by Suman; its dark background was made transparent locally. */
+  /** Hero image supplied by Suman (transparent background). */
   portrait: {
     src: "/images/portrait/suman-hero.webp",
     width: 1424,
