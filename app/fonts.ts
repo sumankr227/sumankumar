@@ -1,24 +1,27 @@
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 
 // All fonts are self-hosted from npm packages (OFL licensed) — no network at build or runtime.
-export const newsreader = localFont({
+export const dmSans = localFont({
   src: [
-    {
-      path: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2",
-      weight: "200 800",
-      style: "normal",
-    },
-    {
-      path: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
-      weight: "200 800",
-      style: "italic",
-    },
+    { path: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" },
+    { path: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-italic.woff2", weight: "100 1000", style: "italic" },
   ],
-  variable: "--font-newsreader",
+  variable: "--font-dm-sans",
   display: "swap",
-  fallback: ["Times New Roman", "serif"],
 });
 
-export { GeistSans, GeistMono };
+export const inter = localFont({
+  src: [
+    { path: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+/** Handwritten wordmark face. */
+export const script = localFont({
+  src: [{ path: "../node_modules/@fontsource/borel/files/borel-latin-400-normal.woff2", weight: "400", style: "normal" }],
+  variable: "--font-script",
+  display: "swap",
+});

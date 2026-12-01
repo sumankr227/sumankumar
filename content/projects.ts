@@ -27,6 +27,18 @@ export const projects: Project[] = [
     context: "Personal project",
     disciplines: "Service design · UX research · UI design · Branding",
     accent: "#174780",
+    highlights: [
+      { value: "25", label: "people in primary field research" },
+      { value: "5", label: "stakeholder groups mapped" },
+      { value: "5", label: "usability-test participants" },
+      { value: "8", label: "weeks" },
+    ],
+    approach: [
+      { title: "Research", body: "Field conversations with drivers, mine managers and industry participants in Koderma, Jharkhand." },
+      { title: "Synthesise", body: "Affinity mapping, AEIOU, MoSCoW and root-cause analysis to find the system-level gaps." },
+      { title: "Design", body: "Platform framework, information architecture, design system and role-based screens in Hindi." },
+      { title: "Validate", body: "Usability tests on core tasks, then iterations to labels, hierarchy and spacing." },
+    ],
     cover: {
       src: "/images/covers/khaniz.jpg",
       width: 1728,
@@ -53,6 +65,17 @@ export const projects: Project[] = [
     tools: "Figma",
     disciplines: "UX design · UI design · Product design",
     accent: "#CF1E38",
+    highlights: [
+      { value: "9", label: "weeks, June – July 2026" },
+      { value: "4", label: "product areas: loans, insurance, tracking, homepage" },
+      { value: "8", label: "comparable fintech products benchmarked" },
+    ],
+    approach: [
+      { title: "Understand", body: "Study the existing experience and the requirements behind it." },
+      { title: "Benchmark", body: "Compare how leading financial apps handle the same journey." },
+      { title: "Restructure", body: "Rework the flow and information hierarchy in wireframes." },
+      { title: "Design", body: "Create and refine high-fidelity UI with feedback from the team." },
+    ],
     cover: {
       src: "/images/covers/aditya-birla-capital.jpg",
       width: 1920,
@@ -80,6 +103,18 @@ export const projects: Project[] = [
     tools: "Figma",
     disciplines: "Research · Service design · Branding · UI design",
     accent: "#006AFF",
+    highlights: [
+      { value: "72%", label: "discover travel content through social media" },
+      { value: "83%", label: "felt overwhelmed by open tabs while planning" },
+      { value: "5", label: "competing products analysed" },
+      { value: "4", label: "weeks" },
+    ],
+    approach: [
+      { title: "Discover", body: "Survey, contextual inquiry, AEIOU and market research." },
+      { title: "Define", body: "Affinity mapping, personas, journey mapping and a focused problem statement." },
+      { title: "Develop", body: "Four solution directions evaluated for desirability, viability and feasibility." },
+      { title: "Deliver", body: "Brand, MVP definition, interface design and a clickable prototype." },
+    ],
     cover: {
       src: "/images/covers/nomingo.jpg",
       width: 1920,
@@ -105,6 +140,18 @@ export const projects: Project[] = [
     tools: "Figma",
     disciplines: "UX/UI · Infotainment · Connected mobile",
     accent: "#4F79C6",
+    highlights: [
+      { value: "2", label: "connected products: infotainment + remote app" },
+      { value: "8", label: "design principles" },
+      { value: "2", label: "interactive Figma prototypes" },
+      { value: "3", label: "weeks" },
+    ],
+    approach: [
+      { title: "Translate", body: "Turn Bentley's brand character and cabin materials into digital behaviour." },
+      { title: "Audit", body: "Review the original Smart Remote app and premium automotive references." },
+      { title: "Systemise", body: "One visual and interaction system shared by the car and the phone." },
+      { title: "Design", body: "Infotainment and Bentley Remote screens, flows and prototypes." },
+    ],
     cover: {
       src: "/images/covers/bentley-connected-luxury.jpg",
       width: 1920,
@@ -130,6 +177,18 @@ export const projects: Project[] = [
     tools: "Fusion 360 · Blender · Figma",
     disciplines: "Industrial design · Physical prototyping · App UX",
     accent: "#FF5C00",
+    highlights: [
+      { value: "5", label: "users interviewed" },
+      { value: "3", label: "connected products" },
+      { value: "2", label: "rounds of form sketching" },
+      { value: "3", label: "weeks" },
+    ],
+    approach: [
+      { title: "Interview", body: "Five users shared what makes grooming at home stressful." },
+      { title: "Ideate", body: "Sketches for the trimmer and shaper, paper prototypes for the app." },
+      { title: "Prototype", body: "Physical mock-ups, Fusion 360 modelling and Blender renders." },
+      { title: "Connect", body: "A guided app journey that links the trimmer and the shaper." },
+    ],
     cover: {
       src: "/images/covers/cmf-smart-grooming.jpg",
       width: 1728,

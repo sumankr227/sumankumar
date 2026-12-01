@@ -21,6 +21,8 @@ export type Block =
 export type Chapter = {
   id: string;
   title: string;
+  /** Short label for the floating section bar (defaults to a shortened title). */
+  short?: string;
   /** Short lead paragraph shown under the chapter title. */
   lead?: string;
   blocks: Block[];
@@ -50,6 +52,10 @@ export type Project = {
   tools?: string;
   disciplines: string;
   accent: string;
+  /** Key numbers shown as chips in the overview — documented facts only. */
+  highlights: { value: string; label: string }[];
+  /** Four-step approach strip. */
+  approach: { title: string; body: string }[];
   cover: Img;
   notice?: string;
   caseStudy: CaseStudy;

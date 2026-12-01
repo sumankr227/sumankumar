@@ -1,30 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Project } from "@/content/types";
 
+/** End-of-story note and a centred "Up next" card. */
 export function NextProject({ project }: { project: Project }) {
   return (
-    <section aria-label="Next case study" className="container-site section-gap">
+    <section aria-label="Up next" className="container-site pt-24 sm:pt-32">
+      <p className="text-small text-center text-graphite">End of case study. Thanks for reading — stay curious.</p>
       <Link
         href={`/work/${project.slug}`}
-        className="project-panel tap-feedback group grid gap-6 rounded-(--radius-panel) bg-surface p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10 lg:p-8"
+        className="project-card tap-feedback mx-auto mt-6 block max-w-[46rem] rounded-[28px] border border-hairline-strong bg-paper p-5 text-center transition-colors hover:border-ink sm:p-8"
       >
-        <div className="order-2 px-1 lg:order-1 lg:px-2">
-          <p className="text-micro text-graphite">Next case study · {project.number}</p>
-          <p className="text-meta mt-4 text-graphite">{project.name}</p>
-          <h2 className="text-card-title mt-2">{project.title}</h2>
-          <p className="text-body mt-3 text-graphite">{project.description}</p>
-          <span className="project-cta mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-graphite">
-            View case study <ArrowRight aria-hidden="true" strokeWidth={1.6} className="size-4" />
-          </span>
-        </div>
         <div
-          className="project-media relative order-1 overflow-hidden rounded-(--radius-media) lg:order-2"
+          className="project-media relative mx-auto max-w-[34rem] overflow-hidden rounded-xl"
           style={{ aspectRatio: `${project.cover.width} / ${project.cover.height}` }}
         >
-          <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1024px) 58vw, 96vw" quality={80} className="object-cover" />
+          <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 640px) 544px, 88vw" quality={80} className="object-cover" />
         </div>
+        <p className="text-small mt-6 text-graphite">Up next</p>
+        <h2 className="mt-1 font-display text-[22px] leading-snug font-semibold text-ink-strong sm:text-[26px]">
+          {project.name} — {project.title}
+        </h2>
       </Link>
     </section>
   );

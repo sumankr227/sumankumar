@@ -1,80 +1,98 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 
 const ease = [0.2, 0, 0, 1] as const;
 
+function RotatingWord({ words }: { words: readonly string[] }) {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % words.length), 2800);
+    return () => window.clearInterval(id);
+  }, [reduce, words.length]);
+
+  return (
+    <span className="relative inline-grid align-baseline">
+      {/* Reserve the width of the longest word so the line never jumps. */}
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-bold">
+        {words.reduce((a, b) => (b.length > a.length ? b : a))}
+      </span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={words[i]}
+          className="col-start-1 row-start-1 font-bold text-accent"
+          initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+          transition={{ duration: 0.35, ease }}
+        >
+          {words[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 /**
- * Sam Mei–inspired introduction: a short headline with one coloured word and three light
- * lines of facts on the left; the portrait on the right sits directly on top of the first
- * project panel. Mobile centres everything, with the portrait just above the first project.
+ * Hero: short headline with a rotating highlighted word and three light lines on the left;
+ * the cut-out portrait on the right, sitting directly on the top edge of the first project card.
  */
 export function Hero() {
   const reduce = useReducedMotion();
   const rise = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 12 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, ease, delay: 0.1 + i * 0.07 },
-        };
+    reduce ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease, delay: 0.08 + i * 0.07 } };
 
   return (
-    <section aria-labelledby="hero-title" className="container-site pt-[calc(var(--header-h)+40px)] lg:pt-[calc(var(--header-h)+32px)]">
-      <div className="grid-site items-end gap-y-12">
-        <div className="col-span-full text-center lg:col-span-6 lg:self-center lg:pb-10 lg:text-left xl:col-span-5 xl:col-start-2">
-          <motion.p className="text-body text-graphite" {...rise(0)}>
-            {site.hero.greeting} <span className="text-ink">{site.descriptor}.</span>
-          </motion.p>
-
-          <h1 id="hero-title" className="text-hero mx-auto mt-4 max-w-[13ch] lg:mx-0">
+    <section aria-labelledby="hero-title" className="container-site pt-24 sm:pt-28 lg:pt-20">
+      <div className="mx-auto grid max-w-[1136px] items-end gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-8">
+        <div className="text-center lg:self-center lg:pb-16 lg:text-left">
+          <h1 id="hero-title" className="text-hero mx-auto max-w-[17ch] lg:mx-0">
+            <motion.span className="block" {...rise(0)}>
+              {site.firstName} turns curiosity
+            </motion.span>
             <motion.span className="block" {...rise(1)}>
-              A <em className="text-accent italic">curious</em> mind.
+              into design that feels
             </motion.span>
             <motion.span className="block" {...rise(2)}>
-              A thoughtful approach to design.
+              <span className="sr-only">meaningful, thoughtful and useful.</span>
+              <span aria-hidden="true">
+                <RotatingWord words={site.hero.words} />
+              </span>
             </motion.span>
           </h1>
 
-          <motion.ul className="text-body mx-auto mt-8 max-w-[30rem] space-y-2.5 text-graphite lg:mx-0" {...rise(4)}>
-            <li className="text-ink">{site.supporting}</li>
+          <motion.ul className="mt-8 space-y-2.5 text-[15.5px] text-ink sm:mt-10 sm:text-[16px]" {...rise(4)}>
+            <li>{site.descriptor} — product designer who starts every project with a question.</li>
             <li>
-              Design student at <span className="font-medium text-ink">NIFT Mumbai</span>.
+              Currently at <span className="font-semibold text-ink-strong">NIFT Mumbai</span>.
             </li>
             <li>
-              Previously Product Design Intern at <span className="font-medium text-ink">Aditya Birla Capital Digital</span>.
+              Previously at <span className="font-semibold text-ink-strong">Aditya Birla Capital Digital</span>.
             </li>
           </motion.ul>
         </div>
 
-        <motion.figure
-          className="col-span-full mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:col-span-5 lg:col-start-8 lg:max-w-none"
-          {...(reduce
-            ? {}
-            : {
-                initial: { opacity: 0, y: 24 },
-                animate: { opacity: 1, y: 0 },
-                transition: { duration: 0.8, ease, delay: 0.2 },
-              })}
+        <motion.div
+          className="relative mx-auto w-full max-w-[20rem] sm:max-w-[24rem] lg:max-w-[31rem]"
+          {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease, delay: 0.15 } })}
         >
-          {/* Rounded only at the top so the photo sits on the edge of the first project panel. */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[34px] bg-surface">
-            <Image
-              src={site.portrait.src}
-              alt={site.portrait.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1440px) 500px, (min-width: 1024px) 38vw, 26rem"
-              quality={85}
-              className="object-cover"
-              style={{ objectPosition: "50% 55%" }}
-            />
-          </div>
-        </motion.figure>
+          <Image
+            src={site.portrait.src}
+            alt={site.portrait.alt}
+            width={site.portrait.width}
+            height={site.portrait.height}
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 1024px) 31rem, (min-width: 640px) 24rem, 20rem"
+            quality={90}
+            className="relative z-10 -mb-px block h-auto w-full"
+          />
+        </motion.div>
       </div>
     </section>
   );

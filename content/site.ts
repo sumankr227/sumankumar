@@ -5,45 +5,34 @@
  */
 export const site = {
   name: "Suman Kumar",
-  wordmark: "Suman",
+  firstName: "Suman",
   descriptor: "The Curious Designer",
   positioning: "A curious mind. A thoughtful approach to design.",
   supporting: "I turn curiosity into meaningful digital experiences.",
+  centralIdea: "Every project starts with a question.",
   location: "Mumbai, India",
   copyrightYear: "2026",
 
   hero: {
-    greeting: "Hi, I'm Suman Kumar —",
-    lines: [
-      "Design student at NIFT Mumbai, working across digital products, UX research, interaction design and systems thinking.",
-      "Previously a Product Design Intern at Aditya Birla Capital Digital.",
-    ],
-  },
-
-  about: {
-    statement:
-      "Every project starts with a question. I like to stay with it long enough to understand the people, systems and constraints behind it — then design something useful.",
-    paragraphs: [
-      "My work moves between research and making: field conversations in a mining belt, interviews about everyday grooming, surveys about how people plan trips. I map what I learn into systems, then test ideas through sketches, prototypes and physical mock-ups.",
-      "I'm drawn to problems where design can bring structure and clarity — whether that's a manual supply chain, a financial journey or a luxury car's screens.",
-    ],
-    attributes: ["Curious", "Experimental", "Multidimensional", "Thoughtful", "Structured"],
-    focus: ["Digital product design", "UX research", "Interaction design", "Systems thinking"],
+    /** Rotating highlighted word at the end of the headline. */
+    words: ["meaningful.", "thoughtful.", "useful."],
   },
 
   contact: {
     email: "sumankumarbns@gmail.com",
     linkedin: "https://www.linkedin.com/in/suman-kumar-545454243",
     behance: "https://www.behance.net/sumankumar217",
+    instagram: "https://www.instagram.com/nothing_but_creationn/",
   },
 
   /** Résumé as published on Suman's previous portfolio (Google Drive). Opens in a new tab. */
   resumeUrl: "https://drive.google.com/file/d/1XPTwmvmYuOpjq-p7riU52jer58DOEFTz/view?usp=sharing",
 
+  /** Hero cut-out (supplied by Suman; black background made transparent locally). */
   portrait: {
-    src: "/images/portrait/suman-portrait-boat.png",
-    width: 720,
-    height: 1280,
-    alt: "Suman Kumar sitting in a boat on a lake, looking out across the water",
+    src: "/images/portrait/suman-cutout.webp",
+    width: 1125,
+    height: 1329,
+    alt: "Suman Kumar sitting with a laptop, looking to the side",
   },
 } as const;
