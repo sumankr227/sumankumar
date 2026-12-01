@@ -28,11 +28,11 @@ export const site = {
   /** Résumé as published on Suman's previous portfolio (Google Drive). Opens in a new tab. */
   resumeUrl: "https://drive.google.com/file/d/1XPTwmvmYuOpjq-p7riU52jer58DOEFTz/view?usp=sharing",
 
-  /** Hero cut-out (supplied by Suman; black background made transparent locally). */
+  /** Hero image supplied by Suman; its dark background was made transparent locally. */
   portrait: {
-    src: "/images/portrait/suman-cutout.webp",
-    width: 1125,
-    height: 1329,
-    alt: "Suman Kumar sitting with a laptop, looking to the side",
+    src: "/images/portrait/suman-hero.webp",
+    width: 1424,
+    height: 1105,
+    alt: "Suman Kumar on a bean bag with a laptop, surrounded by a camera, dumbbell, Figma logo, coffee cup, pencil and tools",
   },
 } as const;

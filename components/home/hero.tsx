@@ -49,7 +49,7 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="container-site pt-24 sm:pt-28 lg:pt-20">
-      <div className="mx-auto grid max-w-[1136px] items-end gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-8">
+      <div className="mx-auto grid max-w-[1136px] items-end gap-y-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:gap-x-6">
         <div className="text-center lg:self-center lg:pb-16 lg:text-left">
           <h1 id="hero-title" className="text-hero mx-auto max-w-[17ch] lg:mx-0">
             <motion.span className="block" {...rise(0)}>
@@ -78,7 +78,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="relative mx-auto w-full max-w-[20rem] sm:max-w-[24rem] lg:max-w-[31rem]"
+          className="relative mx-auto w-full max-w-[30rem] sm:max-w-[36rem] lg:max-w-[44rem]"
           {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease, delay: 0.15 } })}
         >
           <Image
@@ -88,7 +88,7 @@ export function Hero() {
             height={site.portrait.height}
             preload
             fetchPriority="high"
-            sizes="(min-width: 1024px) 31rem, (min-width: 640px) 24rem, 20rem"
+            sizes="(min-width: 1024px) 44rem, (min-width: 640px) 36rem, 94vw"
             quality={90}
             className="relative z-10 -mb-px block h-auto w-full"
           />
