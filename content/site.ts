@@ -30,9 +30,9 @@ export const site = {
 
   /** Hero image supplied by Suman (transparent background). */
   portrait: {
-    src: "/images/portrait/suman-hero.webp",
+    src: "/images/portrait/suman-hero-v2.webp",
     width: 1424,
     height: 1105,
-    alt: "Suman Kumar on a bean bag with a laptop, surrounded by a camera, dumbbell, Figma logo, coffee cup, pencil and tools",
+    alt: "Suman Kumar on a bean bag with a laptop, surrounded by a camera, dumbbell, Figma logo, coffee cup, pixel character, pencil and tools",
   },
 } as const;

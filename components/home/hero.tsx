@@ -49,9 +49,9 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="container-site pt-24 sm:pt-28 lg:pt-20">
-      <div className="mx-auto grid max-w-[1136px] items-end gap-y-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:gap-x-6">
-        <div className="text-center lg:self-center lg:pb-16 lg:text-left">
-          <h1 id="hero-title" className="text-hero mx-auto max-w-[17ch] lg:mx-0">
+      <div className="grid items-end gap-y-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:gap-x-10">
+        <div className="text-left lg:self-center lg:pb-16">
+          <h1 id="hero-title" className="text-hero max-w-[17ch]">
             <motion.span className="block" {...rise(0)}>
               {site.firstName} turns curiosity
             </motion.span>
@@ -78,7 +78,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="relative mx-auto w-full max-w-[30rem] sm:max-w-[36rem] lg:max-w-[44rem]"
+          className="relative ml-auto w-full max-w-[30rem] justify-self-end sm:max-w-[36rem] lg:max-w-[44rem]"
           {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease, delay: 0.15 } })}
         >
           <Image

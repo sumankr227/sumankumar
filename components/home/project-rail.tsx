@@ -24,7 +24,7 @@ export function ProjectRail() {
   }, []);
 
   return (
-    <nav aria-label="Jump to project" className="fixed top-1/2 left-3 z-40 hidden -translate-y-1/2 xl:block">
+    <nav aria-label="Jump to project" className="fixed top-1/2 left-3 z-40 hidden -translate-y-1/2 min-[1600px]:block">
       <ul className="flex flex-col">
         {projects.map((p) => {
           const on = active === p.slug;
