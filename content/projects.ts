@@ -9,7 +9,7 @@ import { cmf } from "./case-studies/cmf";
  * The five portfolio projects — the ONLY projects shown on the site.
  * Covers come from the approved COVER-IMAGES-OF-ALL-PROJECT Figma file (node ids noted).
  * Years and timelines confirmed by Suman (Khaniz 8 wks, Nomingo 4 wks, Bentley 3 wks, CMF 2025 / 3 wks);
- * ABCD dates from the résumé and internship deck.
+ * ABCD dates from the resume and internship deck.
  */
 export const projects: Project[] = [
   {

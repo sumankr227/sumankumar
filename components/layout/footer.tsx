@@ -70,7 +70,7 @@ function ThemeSwitch() {
 const textLinks = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/about" },
-  { label: "Résumé", href: site.resumeUrl, external: true },
+  { label: "Resume", href: site.resumeUrl, external: true },
 ];
 
 export function Footer() {

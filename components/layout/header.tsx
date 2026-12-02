@@ -12,7 +12,7 @@ type MenuItem = { label: string; href: string; hint?: string; external?: boolean
 const workItems: MenuItem[] = projects.map((p) => ({ label: p.title, hint: p.name, href: `/work/${p.slug}` }));
 const aboutItems: MenuItem[] = [
   { label: "About me", href: "/about" },
-  { label: "Résumé", href: site.resumeUrl, external: true },
+  { label: "Resume", href: site.resumeUrl, external: true },
   { label: "LinkedIn", href: site.contact.linkedin, external: true },
   { label: "Behance", href: site.contact.behance, external: true },
 ];

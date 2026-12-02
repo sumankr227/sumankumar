@@ -25,7 +25,7 @@ export const site = {
     instagram: "https://www.instagram.com/nothing_but_creationn/",
   },
 
-  /** Résumé as published on Suman's previous portfolio (Google Drive). Opens in a new tab. */
+  /** Resume as published on Suman's previous portfolio (Google Drive). Opens in a new tab. */
   resumeUrl: "https://drive.google.com/file/d/1XPTwmvmYuOpjq-p7riU52jer58DOEFTz/view?usp=sharing",
 
   /** Hero image supplied by Suman (transparent background). */

@@ -22,8 +22,8 @@ npm start
 app/                      routes: / , /work/[slug], sitemap, robots, 404
 components/home/          hero, project panels, about, contact
 components/case-study/    hero, overview, chapter navigation, content blocks, next project
-components/layout/        header (wordmark + Résumé only), footer
-content/site.ts           personal details, links, résumé URL
+components/layout/        header (wordmark + Resume only), footer
+content/site.ts           personal details, links, resume URL
 content/projects.ts       the five projects (homepage + case-study metadata)
 content/case-studies/     one file per case study — chapters and blocks
 public/images/covers/     project covers (Figma: COVER-IMAGES-OF-ALL-PROJECT)
